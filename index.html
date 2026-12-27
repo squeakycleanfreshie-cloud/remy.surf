@@ -97,12 +97,16 @@
   box.addEventListener("mouseenter", () => paused = true);
   box.addEventListener("mouseleave", () => paused = false);
 
-  // 3 clicks -> albums page
+  // 1 click -> remy.quest, 3 clicks -> albums page
   box.addEventListener("click", () => {
     clicks++;
     clearTimeout(clickTimer);
-    clickTimer = setTimeout(() => clicks = 0, 800);
-    if (clicks >= 3) window.location.href = "albums.html";
+    if (clicks >= 3) { clicks = 0; window.location.href = "albums.html"; return; }
+    // wait a moment to see if more clicks are coming
+    clickTimer = setTimeout(() => {
+      if (clicks === 1) window.location.href = "https://remy.quest";
+      clicks = 0;
+    }, 500);
   });
 
   // hold the card for 1 second (a long exposure) -> photos page
