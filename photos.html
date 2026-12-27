@@ -24,11 +24,14 @@
 <script>
   // add collections and photos here, e.g. { title: "manly", img: "photos/street/1.jpg" }
   // leave img "" for a placeholder. the first photo is the collection cover.
-  const blank = n => Array.from({ length: n }, (_, i) => ({ title: "photo " + (i + 1), img: "" }));
   const collections = [
-    { name: "collection 1", photos: blank(12) },
-    { name: "collection 2", photos: blank(9) },
-    { name: "collection 3", photos: blank(15) }
+    { name: "home days", photos: [
+      { title: "say cheese",    img: "photos/IMG_9445.jpeg" },
+      { title: "into town",     img: "photos/IMG_9462.jpeg" },
+      { title: "hair flip",     img: "photos/IMG_9509.jpeg" },
+      { title: "couch company", img: "photos/IMG_9552.jpeg" },
+      { title: "armchair",      img: "photos/IMG_9563.jpeg" }
+    ] }
   ];
 
   function src(p, label) {
