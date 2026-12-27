@@ -105,6 +105,20 @@
     if (clicks >= 3) window.location.href = "albums.html";
   });
 
+  // hold the card for 1 second (a long exposure) -> photos page
+  let holdTimer;
+  const release = () => clearTimeout(holdTimer);
+  box.style.userSelect = box.style.webkitUserSelect = "none";
+  box.style.webkitTouchCallout = "none";
+  box.addEventListener("contextmenu", (e) => e.preventDefault());
+  box.addEventListener("pointerdown", (e) => {
+    if (e.target.id === "moons") return;
+    paused = true;
+    holdTimer = setTimeout(() => window.location.href = "photos.html", 1000);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(t => box.addEventListener(t, release));
+  addEventListener("pageshow", () => paused = false);
+
   // press r -> after the next wall bounce, it heads straight into a corner
   document.addEventListener("keydown", (e) => {
     if (e.key.toLowerCase() === "r" && state === 0) state = 1;
